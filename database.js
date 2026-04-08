@@ -8,7 +8,6 @@ const criarBanco = async () => {
     driver: sqlite3.Database,
   });
 
-  //Criando a tabela de incidentes
 
   await db.exec(`
     CREATE TABLE IF NOT EXISTS incidentes(
@@ -94,7 +93,10 @@ await db.run (`
     const resultadofinal = await db.all (`SELECT * FROM incidentes`);
     console.table(resultadofinal)
 
-    
+ return db; //retorna o banco   (entregando  a chave do banco pra alguem)
 };
 
-criarBanco();
+modules.exports = { criarBanco } //permite compartilhar funcçoes entre arquivod
+
+//criarBanco();
+
